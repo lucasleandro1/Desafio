@@ -1,0 +1,35 @@
+parameters:
+    level: 7
+    paths:
+        - app
+        - database/factories
+        - database/seeders
+    
+    # Ignore errors for specific files/patterns
+    ignoreErrors:
+        - '#Call to an undefined method Illuminate\\Database\\Eloquent\\Builder::.*#'
+        - '#Access to an undefined property App\\Models\\.*::\$.*#'
+        - '#Method App\\Models\\.*::.*\(\) should return .* but returns .*#'
+    
+    # Exclude files
+    excludePaths:
+        - app/Console/Kernel.php
+        - app/Exceptions/Handler.php
+        - app/Providers/*
+        - app/Http/Kernel.php
+        - app/Http/Middleware/*
+    
+    # Bootstrap files
+    bootstrapFiles:
+        - vendor/autoload.php
+    
+    # Check missing return type declarations
+    checkMissingIterableValueType: false
+    checkGenericClassInNonGenericObjectType: false
+    
+    # Laravel specific
+    stubFiles:
+        - stubs/laravel.stub
+    
+    # Treat PHP doc types as native
+    treatPhpDocTypesAsCertain: false
